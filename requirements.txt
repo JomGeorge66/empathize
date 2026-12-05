@@ -1,0 +1,21 @@
+# Installed on top of the Zonos environment in tts/ (which already brings torch, torchaudio, transformers, numpy).
+
+# Conversation loop (tts/empathetic_ai.py)
+groq
+python-dotenv
+sounddevice
+
+# Live speech-to-text (speech_to_text/)
+faster-whisper
+pyaudio
+
+# Speech emotion recognition (emotion_recognition/)
+librosa
+
+# Training notebook only (emotion_recognition/train.ipynb)
+accelerate
+kagglehub
+pandas
+scikit-learn
+matplotlib
+seaborn

@@ -6,13 +6,14 @@ from dotenv import load_dotenv
 from groq import Groq
 import sys
 
-from tts_emotions import EmotionTTS
+from emotion_tts import EmotionTTS
 import sounddevice as sd
 
 
 # Load environment variables
 load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 # Updated system prompt with JSON response requirements
 prompt = """Role Overview:
@@ -157,7 +158,7 @@ class Chatbot:
             self.conversation_history.append({"role": "user", "content": message})
             
             completion = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model=GROQ_MODEL,
                 messages=self.conversation_history,
                 temperature=1,
                 max_tokens=1024,

@@ -2,12 +2,16 @@ from transformers import Wav2Vec2ForSequenceClassification, Wav2Vec2Processor
 import torch
 import librosa
 import numpy as np
+import sys
+from pathlib import Path
+
+MODEL_DIR = Path(__file__).resolve().parent / 'trained_model'
 
 class EmotionRecognizer:
     def __init__(self):
         # Load the saved model and processor
-        self.model = Wav2Vec2ForSequenceClassification.from_pretrained('Emotion Recognition/trained_model')
-        self.processor = Wav2Vec2Processor.from_pretrained('Emotion Recognition/trained_model')
+        self.model = Wav2Vec2ForSequenceClassification.from_pretrained(MODEL_DIR)
+        self.processor = Wav2Vec2Processor.from_pretrained(MODEL_DIR)
 
         # Set the model to evaluation mode
         self.model.eval()
@@ -69,12 +73,10 @@ class EmotionRecognizer:
             print(f"Error loading audio file: {e}")
             return 'neutral'
 
-# For backwards compatibility
-model = EmotionRecognizer()
 def predict_audio(audio_path):
-    return model.predict_from_file(audio_path)
+    return EmotionRecognizer().predict_from_file(audio_path)
 
-# Example of using the model for prediction
-emotion_audio_path = 'Emotion Recognition/Neural Network Training Files/Datasets/archive/tess toronto emotional speech set data/TESS Toronto emotional speech set data/OAF_happy/OAF_bar_happy.wav'
-predicted_label = predict_audio(emotion_audio_path)
-print(f"Predicted Emotion: {predicted_label}")
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python emotion_recognition/recognizer.py <path/to/audio.wav>")
+    print(f"Predicted Emotion: {predict_audio(sys.argv[1])}")

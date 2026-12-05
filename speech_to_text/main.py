@@ -1,5 +1,5 @@
 import time
-from simple_transcriber import SimpleTranscriber
+from transcriber import SimpleTranscriber
 
 def handle_transcription(transcription):
     """Simply print the user query without any LLM interaction."""

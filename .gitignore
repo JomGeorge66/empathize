@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Training outputs (weights are too large for git; regenerate with emotion_recognition/train.ipynb)
+emotion_recognition/results/
+emotion_recognition/trained_model/*.safetensors
+emotion_recognition/trained_model/*.bin
+
+# Generated speech
+*.wav
+!docs/samples/*.wav
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
