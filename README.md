@@ -38,11 +38,19 @@ Conversational AI with emotions · speech emotion recognition + emotion-controll
 
 <table>
 <tr>
-<td width="50%" align="center">
-<a href="docs/samples/heartfelt.mp4"><img src="docs/images/sample-heartfelt.png" alt="Heartfelt sample: a 55-second clip, warm and tender, shown as a pink-to-amber waveform. Click to play." width="100%"></a>
+<th width="50%">💗 Heartfelt <sub>· warm · tender · grateful</sub></th>
+<th width="50%">😈 Mean <sub>· sarcastic · mocking · teasing</sub></th>
+</tr>
+<tr>
+<td width="50%">
+
+https://github.com/user-attachments/assets/efd85afc-d982-4d2b-bea1-9db6f710b51c
+
 </td>
-<td width="50%" align="center">
-<a href="docs/samples/mean.mp4"><img src="docs/images/sample-mean.png" alt="Mean sample: a 41-second clip, sarcastic and mocking, shown as a violet-to-red waveform. Click to play." width="100%"></a>
+<td width="50%">
+
+https://github.com/user-attachments/assets/87928d5a-06d3-469f-968b-b88a511825b4
+
 </td>
 </tr>
 <tr>
@@ -60,7 +68,7 @@ Conversational AI with emotions · speech emotion recognition + emotion-controll
 </table>
 
 <sub>Two messages to the same friend, one a thank-you, one a roast, both spoken by the Zonos voice in <a href="tts/"><code>tts/</code></a>.
-What changes between them is the words and the emotion conditioning. Click a card to play it (<a href="docs/samples/">MP4 with sound</a>).</sub>
+What changes between them is the words and the emotion conditioning. Press play and unmute 🔊 (files in <a href="docs/samples/"><code>docs/samples/</code></a>).</sub>
 
 </div>
 
@@ -173,7 +181,7 @@ tells it not to slow sad replies down too far.
 | [`emotion_recognition/`](emotion_recognition/) | `recognizer.py`: the `EmotionRecognizer` class and a CLI · `train.ipynb`: fine-tuning on TESS · `trained_model/`: config and tokenizer files |
 | [`speech_to_text/`](speech_to_text/) | `transcriber.py`: live microphone transcription with silence detection · `main.py`: prints what you say |
 | [`tts/`](tts/) | `empathetic_ai.py`: the chat loop · `emotion_tts.py`: `EmotionTTS` · `zonos/`: Zyphra's model code ([details](tts/README.md)) |
-| [`docs/`](docs/) | the audio samples and the images in this README |
+| [`docs/`](docs/) | the two voice samples, as MP4s with sound |
 | [`requirements.txt`](requirements.txt) | everything outside Zonos: Groq, faster-whisper, librosa, the notebook's extras |
 | [`.env.example`](.env.example) | `GROQ_API_KEY` and an optional `GROQ_MODEL` |
 
